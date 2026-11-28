@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MA VIE</title>
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0B1F4B">
+<meta name="apple-mobile-web-app-title" content="MA VIE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--nuit:#0B1F4B;--royal:#1F4FD8;--orange:#F58A1F;--bg:#F2F5FB;--card:#fff;--text:#13224A;--muted:#66728F;--line:#E3E8F3;--ok:#14935A;--danger:#D8363B;--violet:#7A3FD1;--soft:#EAF0FF}
+[data-theme=dark]{--bg:#0A1230;--card:#131E45;--text:#EEF2FF;--muted:#9AA7CC;--line:#243062;--soft:#1A2858;--royal:#5B84FF}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:15px}
+body{display:flex;justify-content:center}
+#app{width:100%;max-width:480px;min-height:100dvh;position:relative;padding-bottom:88px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hero{background:linear-gradient(160deg,var(--nuit),#173A9C 70%,var(--royal));color:#fff;padding:18px 18px 64px;border-radius:0 0 28px 28px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand b{font-size:26px;font-weight:800;letter-spacing:.5px}.brand b span{color:var(--orange)}
+.brand small{display:block;font-size:11.5px;opacity:.85;font-weight:500}
+.sync{margin-left:auto;font-size:11px;padding:4px 9px;border-radius:99px;background:rgba(255,255,255,.16);white-space:nowrap}
+.sync.off{background:var(--orange);color:#1b1000}
+.slogan{margin:10px 0 0;font-style:italic;font-size:13px;opacity:.9}
+.wrap{padding:0 14px}
+.welcome{margin:-44px 14px 0;background:var(--card);border-radius:20px;padding:14px;display:flex;gap:12px;align-items:center;box-shadow:0 6px 22px rgba(11,31,75,.14)}
+.avatar{width:54px;height:54px;border-radius:50%;background:var(--soft);display:grid;place-items:center;overflow:hidden;color:var(--royal);flex:none;border:2px solid var(--royal)}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.welcome h2{margin:0;font-size:18px}.welcome p{margin:2px 0 0;color:var(--muted);font-size:13px}
+h3{font-size:16px;margin:20px 2px 10px}
+.counts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cnt{border-radius:16px;color:#fff;padding:10px 6px;text-align:center;font-size:11px;font-weight:600}
+.cnt b{display:block;font-size:24px;font-weight:800}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{border-radius:20px;padding:14px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:176px}
+.tile .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;color:#fff}
+.tile .ic svg{width:30px;height:30px}
+.tile h4{margin:2px 0 0;font-size:16px}.tile p{margin:0;font-size:12px;color:var(--muted);flex:1}
+.go{border-radius:99px;color:#fff;padding:8px 18px;font-weight:700;font-size:13px}
+.card{background:var(--card);border-radius:18px;padding:14px;box-shadow:0 2px 10px rgba(11,31,75,.06);margin-bottom:10px}
+.row{display:flex;align-items:center;gap:10px}
+.grow{flex:1;min-width:0}
+.t{font-weight:700;font-size:15px;overflow-wrap:anywhere}
+.d{color:var(--muted);font-size:12.5px;margin-top:3px;overflow-wrap:anywhere}
+.badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.b{font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--soft);color:var(--royal)}
+.p0{background:#E9EDF5;color:#55607C}.p1{background:#E1EBFF;color:#1F4FD8}.p2{background:#FFEBD3;color:#B85D00}.p3{background:#FFDCDD;color:#C02A2F}
+[data-theme=dark] .p0{background:#26325F;color:#B8C3E6}[data-theme=dark] .p1{background:#203873;color:#B7CBFF}[data-theme=dark] .p2{background:#5A3A12;color:#FFC98A}[data-theme=dark] .p3{background:#5E2024;color:#FFB4B7}
+.late{color:var(--danger);font-weight:700}
+.empty{text-align:center;color:var(--muted);padding:28px 10px;font-size:14px}
+.rem{background:#FFF3E3;color:#8A4500;border-radius:14px;padding:11px 13px;margin-top:14px;font-size:13px;font-weight:600}
+[data-theme=dark] .rem{background:#4A3210;color:#FFD9A3}
+nav{position:fixed;bottom:0;width:100%;max-width:480px;background:var(--card);display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);padding:6px 0 max(6px,env(safe-area-inset-bottom));z-index:5}
+nav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--muted);padding:4px;font-weight:600}
+nav button.on{color:var(--royal)}
+.fab{position:fixed;bottom:84px;right:max(16px,calc(50% - 224px));width:56px;height:56px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(245,138,31,.5);z-index:4}
+.fab svg{width:28px;height:28px;stroke-width:2.6}
+.top{padding:16px 14px 6px;position:sticky;top:0;background:var(--bg);z-index:3}
+.top h1{margin:0 0 10px;font-size:22px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:8px 13px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:13px;color:var(--muted)}
+.chip.on{background:var(--royal);border-color:var(--royal);color:#fff}
+.sub .chip.on{background:var(--nuit);border-color:var(--nuit)}
+[data-theme=dark] .sub .chip.on{background:var(--orange);border-color:var(--orange);color:#1b1000}
+.in,select.in,textarea.in{width:100%;padding:12px 13px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:15px}
+textarea.in{min-height:78px;resize:vertical}
+.in:focus{outline:none;border-color:var(--royal)}
+.fl{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px}
+.fl select{padding:9px 8px;font-size:12.5px}
+.lab{display:block;font-weight:700;font-size:13px;margin:14px 0 6px}
+.sec{margin:22px 0 -4px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--orange)}
+.sheet{position:fixed;inset:0;background:var(--bg);z-index:20;overflow-y:auto;display:flex;justify-content:center}
+.sheet>div{width:100%;max-width:480px;padding:0 16px 40px}
+.sh{display:flex;align-items:center;gap:10px;padding:14px 0;position:sticky;top:0;background:var(--bg);z-index:2}
+.sh h2{margin:0;font-size:19px;flex:1}
+.ib{width:40px;height:40px;border-radius:12px;background:var(--card);display:grid;place-items:center;border:1px solid var(--line)}
+.btn{display:block;width:100%;padding:14px;border-radius:99px;background:var(--royal);color:#fff;font-weight:800;font-size:15px;margin-top:22px;text-align:center}
+.btn.alt{background:var(--card);color:var(--text);border:1.5px solid var(--line);margin-top:10px}
+.btn.del{background:none;color:var(--danger);border:1.5px solid var(--danger);margin-top:10px}
+.btn.or{background:var(--orange);color:#1b1000}
+.mini{padding:7px 12px;border-radius:99px;background:var(--soft);color:var(--royal);font-weight:700;font-size:12px}
+.ck{width:30px;height:30px;border-radius:50%;border:2px solid var(--royal);display:grid;place-items:center;color:#fff;flex:none}
+.ck.on{background:var(--ok);border-color:var(--ok)}.ck svg{width:16px;height:16px;stroke-width:3.2}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal .h{font-size:11px;color:var(--muted);font-weight:700}
+.cal button{aspect-ratio:1;border-radius:12px;background:var(--card);font-weight:600;font-size:13px;position:relative}
+.cal button.sel{background:var(--royal);color:#fff}.cal button.td{border:2px solid var(--orange)}
+.cal button i{position:absolute;bottom:4px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--orange)}
+.cal button.o{opacity:.35}
+.bars{display:flex;align-items:flex-end;gap:8px;height:130px;padding-top:8px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:11px;color:var(--muted)}
+.bar div{width:100%;max-width:34px;background:var(--royal);border-radius:6px 6px 0 0;min-height:3px}
+.bar b{color:var(--text);font-size:12px}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sg .card{margin:0;text-align:center}.sg b{display:block;font-size:26px;font-weight:800}.sg span{font-size:12px;color:var(--muted)}
+.prog{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:8px}.prog div{height:100%;background:var(--ok)}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:var(--nuit);color:#fff;padding:10px 18px;border-radius:99px;font-weight:600;font-size:13px;z-index:50;max-width:90%}
+.modal{position:fixed;inset:0;background:rgba(5,12,40,.6);z-index:40;display:grid;place-items:center;padding:20px}
+.modal>div{background:var(--card);border-radius:22px;padding:20px;max-width:360px;width:100%}
+.splash{display:grid;place-items:center;min-height:100dvh;text-align:center;color:var(--muted)}
+.tog{display:flex;align-items:center;justify-content:space-between;padding:10px 0}
+.tog input{width:44px;height:24px;accent-color:var(--royal)}
+.hist{font-size:12.5px;color:var(--muted);margin-top:6px}
+.hist div{padding:2px 0}
+.aib{border-left:4px solid var(--orange);padding-left:10px;margin:12px 0}
+.aib b{display:block;margin-bottom:2px}
+.ul{margin:6px 0;padding-left:18px;font-size:13.5px}.ul li{margin:3px 0}
+.okc{color:var(--ok)}.koc{color:var(--danger)}
+.aicard{background:linear-gradient(135deg,var(--nuit),#173A9C);color:#fff;border-radius:20px;padding:16px;margin-bottom:12px}
+.aicard .d{color:#dbe6ff}.aicard .btn{margin-top:12px;background:var(--orange);color:#1b1000}
+.aires{margin-top:12px}.aires h3{margin:16px 0 6px;font-size:15px}
+pre.ex{white-space:pre-wrap;word-break:break-all;font-size:11px;max-height:160px;overflow:auto;background:var(--card);border-radius:12px;padding:10px;border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div id="app"><div class="splash"><div><div style="font-size:30px;font-weight:800;color:var(--royal)">MA <span style="color:var(--orange)">VIE</span></div><p>Chargement…</p></div></div></div>
+<script>
+'use strict';
+/* ========== Utilitaires ========== */
+const SA=!window.claude;
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>ymd(new Date());
+const pd=s=>{const a=s.split('-').map(Number);return new Date(a[0],a[1]-1,a[2])};
+const fd=s=>{if(!s)return'';const d=pd(s);return d.toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:d.getFullYear()!==new Date().getFullYear()?'numeric':undefined})};
+const addDays=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d)};
+const uid8=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const nowISO=()=>new Date().toISOString();
+const ICONS={
+ home:'<path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',
+ list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+ chart:'<path d="M5 21V11M12 21V4M19 21v-7"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+ clip:'<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/>',
+ alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>',
+ cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M9 15l2 2 4-4"/>',
+ gift:'<rect x="3" y="9" width="18" height="12" rx="1"/><path d="M12 9v12M3 13h18M12 9C10 5 6 5 6 8s4 1 6 1zm0 0c2-4 6-4 6-1s-4 1-6 1z"/>',
+ check:'<path d="M5 13l4 4L19 7"/>',
+ back:'<path d="M15 6l-6 6 6 6"/>',
+ x:'<path d="M6 6l12 12M18 6L6 18"/>',
+ trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/>',
+ filter:'<path d="M3 5h18l-7 8v6l-4 2v-8z"/>',
+ left:'<path d="M15 6l-6 6 6 6"/>',right:'<path d="M9 6l6 6-6 6"/>'
+};
+const ic=n=>'<svg class="i" viewBox="0 0 24 24">'+ICONS[n]+'</svg>';
+const LOGO='<svg width="46" height="46" viewBox="0 0 48 48"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1F4B"/><stop offset="1" stop-color="#1F4FD8"/></linearGradient></defs><rect width="48" height="48" rx="12" fill="url(#lg)" stroke="#4C73E8" stroke-width="1.5"/><circle cx="21" cy="15" r="4.6" fill="#fff"/><path d="M12 25c5-1 8-5 11-7 4-2 9-3 13-9-1 9-6 14-11 17-3 2-5 6-9 8-3-2-4-6-4-9z" fill="#fff"/><path d="M7 34c8 5 22 4 33-8" stroke="#F58A1F" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M36 6l1.4 3 3.2.4-2.4 2.2.7 3.2-2.9-1.7-2.9 1.7.7-3.2-2.4-2.2 3.2-.4z" fill="#F5B21F"/></svg>';
+
+/* ========== Schémas des modules ========== */
+const CATS=['Personnel','Familial','Professionnel','Financier','Relationnel','Santé et bien-être','Autre'];
+const DCATS=['Personnel','Familial','Professionnel','Rendez-vous','Tâche quotidienne','Objectif','Promesse','Autre'];
+const SCATS=['Bonne nouvelle','Mauvaise nouvelle','Opportunité professionnelle','Rencontre inattendue','Événement familial','Dépense imprévue','Rentrée d\'argent','Proposition intéressante','Autre'];
+const PRIO=['Faible','Moyen','Élevé','Urgent'];
+const RISQ=['Faible','Moyen','Élevé','Critique'];
+const F=(k,label,type,o)=>Object.assign({k,label,type:type||'text'},o||{});
+const MODS={
+ souci:{label:'Mes soucis',one:'souci',ico:'clip',color:'#1F4FD8',bg:'#E3ECFF',desc:'Analyse tes soucis et trouve des solutions.',
+  done:['Résolu'],statuts:['Non résolu','En cours de résolution','Résolu','À surveiller'],prioK:'priorite',prioOpts:PRIO,dateK:null,
+  fields:[F('titre','Titre du souci','text',{req:1,ph:'Ex. : retard de paiement du loyer'}),F('description','Description détaillée','area'),F('categorie','Catégorie','sel',{opts:CATS}),
+  {sec:'Causes'},F('c_pourquoi','Pourquoi ce souci existe-t-il ?','area'),F('c_comment','Comment est-il arrivé ?','area'),F('c_qui','Qui ou quoi est impliqué ?','area'),
+  {sec:'Conséquences'},F('q_actuelles','Conséquences actuelles','area'),F('q_futures','Conséquences si rien ne change','area'),
+  {sec:'Solutions'},F('s_possibles','Solutions possibles','area'),F('s_choisie','Solution à choisir','area'),F('s_action','Première action à entreprendre','area'),
+  {sec:'Suivi'},F('priorite','Niveau de priorité','sel',{opts:PRIO,def:'Moyen'}),F('statut','Statut','statut')]},
+ probleme:{label:'Mes problèmes',one:'problème',ico:'alert',color:'#F58A1F',bg:'#FFEBD3',desc:'Anticipe et gère tes problèmes actuels ou futurs.',
+  done:['Résolu'],statuts:['À analyser','En cours de traitement','Résolu','À surveiller'],prioK:'risque',prioOpts:RISQ,dateK:'date_suivi',
+  fields:[F('titre','Titre du problème','text',{req:1}),F('horizon','Type de problème','sel',{opts:['Actuel','Futur'],def:'Actuel'}),F('description','Description','area'),F('categorie','Catégorie','sel',{opts:CATS}),
+  F('date_ref','Date prévue ou date de constat','date'),
+  {sec:'Analyse'},F('causes','Causes possibles','area'),F('consequences','Conséquences possibles','area'),F('risque','Niveau de risque','sel',{opts:RISQ,def:'Moyen'}),
+  {sec:'Action'},F('preventives','Solutions préventives','area'),F('plan','Plan d\'action','area'),F('date_suivi','Date de suivi','date'),F('statut','Statut','statut')]},
+ devoir:{label:'Mon devoir',one:'devoir',ico:'cal',color:'#14935A',bg:'#DDF4E8',desc:'Organise et réalise tes devoirs.',
+  done:['Terminé'],statuts:['À faire','En cours','Terminé'],prioK:'priorite',prioOpts:PRIO,dateK:'date_limite',
+  fields:[F('titre','Titre','text',{req:1,ph:'Ex. : appeler le comptable'}),F('description','Description','area'),F('categorie','Catégorie','sel',{opts:DCATS}),
+  F('date_limite','Date limite','date',{quick:1}),F('heure','Heure (si nécessaire)','time'),F('priorite','Niveau de priorité','sel',{opts:PRIO,def:'Moyen'}),
+  F('rappel','Rappel automatique','sel',{opts:['Aucun','Le jour même','La veille','1 heure avant'],def:'Le jour même'}),F('statut','Statut','statut')]},
+ surprise:{label:'Mes surprises',one:'surprise',ico:'gift',color:'#7A3FD1',bg:'#EBE0FA',desc:'Note les événements inattendus de ta vie.',
+  done:['Traitée'],statuts:['Nouvelle','En réflexion','Traitée'],prioK:null,prioOpts:[],dateK:'date',
+  fields:[F('titre','Titre','text',{req:1}),F('description','Description','area'),F('date','Date','date',{def:'today'}),F('categorie','Catégorie','sel',{opts:SCATS}),
+  F('nature','Nature','sel',{opts:['Positive','Négative','Neutre'],def:'Positive'}),F('consequences','Conséquences positives ou négatives','area'),
+  {sec:'Ma réponse'},F('reaction','Réaction à adopter','area'),F('decision','Décision prise','area'),F('actions','Actions à entreprendre','area'),
+  F('souvenir','Garder comme souvenir','check'),F('statut','Statut','statut')]}
+};
+const MK=Object.keys(MODS);
+const SUBS={souci:['encours','histo'],probleme:['encours','histo'],devoir:['jour','encours','cal','histo'],surprise:['encours','histo']};
+const SUBL={jour:'Aujourd\'hui',encours:'En cours',cal:'Calendrier',histo:'Historique'};
+
+/* ========== État & stockage ========== */
+const S={db:{},tab:'home',mod:'souci',sub:{souci:'encours',probleme:'encours',devoir:'jour',surprise:'encours'},q:'',fcat:'',fprio:'',fstat:'',showF:false,form:null,
+ cal:new Date(),calDay:today(),per:'jour',sync:'local',ready:false,exportTxt:'',ai:null,dl:null,lastSync:'',pulling:false,ia:null,iaBusy:false,iaErr:'',iaAdded:{},formAI:null};
+S.cal.setDate(1);
+let col=null,UID='local',pending=new Set(),known=new Set(),toastT=null;
+const LK=()=>'mavie_v1_'+UID;
+function saveLocal(){try{localStorage.setItem(LK(),JSON.stringify(S.db));localStorage.setItem(LK()+'_p',JSON.stringify([...pending]));localStorage.setItem(LK()+'_k',JSON.stringify([...known]))}catch(e){}}
+function loadLocal(){try{S.db=JSON.parse(localStorage.getItem(LK()))||{};pending=new Set(JSON.parse(localStorage.getItem(LK()+'_p'))||[]);known=new Set(JSON.parse(localStorage.getItem(LK()+'_k'))||[])}catch(e){S.db={};pending=new Set();known=new Set()}}
+function setSync(v){S.sync=v;const el=document.getElementById('sync');if(el){el.className='sync'+(v==='ok'?'':' off');el.textContent=syncLabel()}}
+const syncLabel=()=>S.sync==='ok'?'☁ Synchronisé':S.sync==='off'?'⚠ Hors ligne – en attente':'Mode local';
+async function push(id){
+  if(!col){pending.add(id);saveLocal();return}
+  try{const r=S.db[id];if(r){await col.doc(id).set(r);known.add(id)}else{await col.doc(id).delete();known.delete(id)}pending.delete(id);S.lastSync=nowISO();setSync(pending.size?'off':'ok')}
+  catch(e){pending.add(id);setSync('off')}
+  saveLocal();
+}
+async function flush(){if(!col)return;for(const id of [...pending])await push(id)}
+function put(rec){rec.updated=nowISO();S.db[rec.id]=rec;saveLocal();push(rec.id);return rec}
+function del(id){delete S.db[id];saveLocal();push(id)}
+async function saveFile(name,data,mime){
+  if(S.dl){await S.dl.save({filename:name,data});return}
+  if(!SA)throw {code:'unavailable'};
+  const u=URL.createObjectURL(new Blob([data],{type:mime}));const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);
+}
+const timeout=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]);
+const docVal=d=>typeof d.data==='function'?d.data():(d.data||d);
+async function pull(){
+  if(!col||S.pulling)return false;S.pulling=true;
+  try{
+    const snap=await timeout(col.get(),10000);
+    if(!snap){setSync('off');return false}
+    const remote={};const docs=snap.docs||[];
+    const add=d=>{const v=docVal(d);const id=d.id||(v&&v.id);if(id&&v)remote[id]=v};
+    if(docs.length)docs.forEach(add);else if(typeof snap.forEach==='function')snap.forEach(add);
+    const rk=Object.keys(remote),lk=Object.keys(S.db);
+    const suspicious=!rk.length&&lk.length&&known.size;
+    for(const id of lk)if(!(id in remote)&&(!known.has(id)||suspicious))pending.add(id);
+    const merged={};
+    for(const id of rk)if(!pending.has(id))merged[id]=remote[id];
+    for(const id of pending)if(S.db[id])merged[id]=S.db[id];
+    S.db=merged;known=new Set(rk);saveLocal();
+    await flush();
+    S.lastSync=nowISO();setSync(pending.size?'off':'ok');return !pending.size;
+  }catch(e){setSync('off');return false}
+  finally{S.pulling=false}
+}
+async function initStore(){
+  let db=null,user=null;
+  try{if(window.claude&&claude.use){user=await timeout(claude.use('user'),8000);db=await timeout(claude.use('db'),8000)}}catch(e){}
+  try{if(user)UID=String(await user.id())}catch(e){}
+  loadLocal();
+  if(db&&UID!=='local'){col=db.collection('data/users/'+UID);await pull()}
+  else setSync(db?'off':'local');
+  window.addEventListener('online',flush);
+}
+
+/* ========== Accès aux données ========== */
+const list=m=>Object.values(S.db).filter(r=>r&&r.type===m);
+const profile=()=>S.db._profile||{id:'_profile',type:'profile'};
+const settings=()=>S.db._settings||{id:'_settings',type:'settings',theme:'light',remind:true};
+const isDone=(m,r)=>MODS[m].done.includes(r.statut);
+function applyTheme(){document.documentElement.setAttribute('data-theme',settings().theme==='dark'?'dark':'light')}
+function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);clearTimeout(toastT);toastT=setTimeout(()=>e.remove(),2200);setTimeout(()=>e.remove(),2300)}
+function title(r){return r.titre||'(sans titre)'}
+function dueOf(m,r){const k=MODS[m].dateK;return k?r[k]||'':''}
+function overdue(m,r){return m==='devoir'&&!isDone(m,r)&&r.date_limite&&r.date_limite<today()}
+
+/* ========== Vues ========== */
+function render(){
+  const app=document.getElementById('app');
+  if(!S.ready){return}
+  const p=profile();
+  let body='';
+  if(S.tab==='home')body=vHome();else if(S.tab==='act')body=vAct();else if(S.tab==='stats')body=vStats();else body=vProfil();
+  const nav=[['home','Accueil','home'],['act','Mes activités','list'],['stats','Analyse','chart'],['profil','Profil','user']].map(a=>'<button data-act="tab" data-v="'+a[0]+'" class="'+(S.tab===a[0]?'on':'')+'">'+ic(a[2])+a[1]+'</button>').join('');
+  const fab=(S.tab==='act'&&S.sub[S.mod]!=='cal')||S.tab==='act'?'<button class="fab" data-act="new" aria-label="Ajouter">'+ic('plus')+'</button>':'';
+  app.innerHTML=body+fab+'<nav>'+nav+'</nav>'+(S.form?vForm():'')+(!p.prenom?vOnboard():'');
+  const sc=document.querySelector('.sheet');if(sc&&S.formScroll){sc.scrollTop=0}
+}
+function vOnboard(){return '<div class="sheet" style="z-index:30"><div><div style="text-align:center;padding:40px 0 10px">'+LOGO+'<h2 style="font-size:26px;margin:10px 0 4px">Bienvenue sur MA <span style="color:var(--orange)">VIE</span></h2><p class="d">Réfléchir • Planifier • Agir • Réussir</p></div><label class="lab">Ton prénom</label><input class="in" id="ob_p" placeholder="Prénom" autocomplete="given-name"><label class="lab">Ton nom</label><input class="in" id="ob_n" placeholder="Nom" autocomplete="family-name"><button class="btn" data-act="onboard">Commencer</button><label class="btn alt" style="cursor:pointer">Restaurer une sauvegarde<input type="file" accept=".json,application/json" id="imp" style="display:none"></label></div></div>'}
+function hero(sub){return '<div class="hero"><div class="brand">'+LOGO+'<div><b>MA <span>VIE</span></b><small>Mon espace de développement personnel</small></div><span class="sync'+(S.sync==='ok'?'':' off')+'" id="sync">'+syncLabel()+'</span></div><p class="slogan">'+sub+'</p></div>'}
+function greet(){const h=new Date().getHours();return h<5||h>=18?'Bonsoir':'Bonjour'}
+function vHome(){
+  const p=profile(),T=today();
+  const so=list('souci'),pr=list('probleme'),dv=list('devoir'),su=list('surprise');
+  const todo=dv.filter(r=>!isDone('devoir',r));
+  const counts=[['Soucis',so.length,'#1F4FD8'],['Problèmes en cours',pr.filter(r=>!isDone('probleme',r)).length,'#F58A1F'],['Devoirs à faire',todo.length,'#14935A'],['Surprises',su.length,'#7A3FD1']];
+  const urgent=todo.filter(r=>r.priorite==='Urgent'||(r.date_limite&&r.date_limite<=T)).sort((a,b)=>(a.date_limite||'9')<(b.date_limite||'9')?-1:1).slice(0,5);
+  const ech=[];
+  todo.forEach(r=>{if(r.date_limite&&r.date_limite>T)ech.push(['devoir',r,r.date_limite])});
+  pr.filter(r=>!isDone('probleme',r)&&r.date_suivi&&r.date_suivi>=T).forEach(r=>ech.push(['probleme',r,r.date_suivi]));
+  ech.sort((a,b)=>a[2]<b[2]?-1:1);
+  const act=Object.values(S.db).filter(r=>r.type&&MODS[r.type]).sort((a,b)=>(b.updated||'')<(a.updated||'')?-1:1).slice(0,6);
+  const lateN=todo.filter(r=>r.date_limite&&r.date_limite<T).length,todayN=todo.filter(r=>r.date_limite===T).length;
+  const rem=settings().remind!==false&&(lateN||todayN)?'<div class="rem">🔔 '+(todayN?todayN+' devoir'+(todayN>1?'s':'')+' à faire aujourd\'hui. ':'')+(lateN?lateN+' en retard.':'')+'</div>':'';
+  const tiles=MK.map(m=>{const M=MODS[m];return '<div class="tile" style="background:'+M.bg+'"><div class="ic" style="background:'+M.color+'">'+ic(M.ico)+'</div><h4 style="color:#13224A">'+M.label+'</h4><p style="color:#4b567a">'+M.desc+'</p><button class="go" style="background:'+M.color+'" data-act="open" data-v="'+m+'">Accéder →</button></div>'}).join('');
+  return hero('Réfléchir • Planifier • Agir • Réussir')+
+  '<div class="welcome"><div class="avatar">'+(p.photo?'<img alt="" src="'+esc(p.photo)+'">':ic('user'))+'</div><div><h2>'+greet()+', '+esc(p.prenom||'')+' !</h2><p>'+esc(cap(new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})))+'</p></div></div>'+
+  '<div class="wrap">'+rem+'<h3>Mon tableau de bord</h3><div class="counts">'+counts.map(c=>'<div class="cnt" style="background:'+c[2]+'"><b>'+c[1]+'</b>'+c[0]+'</div>').join('')+'</div>'+
+  '<div class="tiles" style="margin-top:14px">'+tiles+'</div>'+
+  ((S.ai||SA)?'<div class="card row aicard" data-act="goia" style="cursor:pointer;margin:14px 0 0"><div style="font-size:30px">🤖</div><div class="grow"><div class="t">'+(SA?'Suivi intelligent':'Suivi IA')+'</div><div class="d">'+(newsCount()&&S.db.ia_last?newsCount()+' nouveauté(s) à analyser':'Analyse tout ce que tu as enregistré et propose des solutions')+'</div></div>'+ic('right')+'</div>':'')+
+  '<h3>Devoirs urgents</h3>'+(urgent.length?urgent.map(r=>miniRow('devoir',r)).join(''):'<div class="card empty">Rien d\'urgent. Bien joué 👏</div>')+
+  '<h3>Prochaines échéances</h3>'+(ech.length?ech.slice(0,5).map(e=>miniRow(e[0],e[1],e[2])).join(''):'<div class="card empty">Aucune échéance à venir.</div>')+
+  '<h3>Dernières activités</h3>'+(act.length?act.map(r=>miniRow(r.type,r,null,true)).join(''):'<div class="card empty">Commence par ajouter un souci, un devoir ou une surprise avec le bouton + de « Mes activités ».</div>')+
+  '</div>';
+}
+function miniRow(m,r,date,showAct){
+  const M=MODS[m];const d=date||dueOf(m,r);
+  const sub=showAct?M.one+' · modifié '+new Date(r.updated).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}):(M.one+(d?' · '+fd(d):''));
+  return '<div class="card row" data-act="edit" data-m="'+m+'" data-id="'+esc(r.id)+'" style="cursor:pointer"><div class="ic" style="width:38px;height:38px;border-radius:12px;background:'+M.color+';color:#fff;display:grid;place-items:center;flex:none">'+ic(M.ico)+'</div><div class="grow"><div class="t">'+esc(title(r))+'</div><div class="d'+(overdue(m,r)?' late':'')+'">'+esc(sub)+(overdue(m,r)?' · en retard':'')+'</div></div></div>';
+}
+function vAct(){
+  const m=S.mod,M=MODS[m],sub=S.sub[m];
+  const chips=MK.map(k=>'<button class="chip'+(m===k?' on':'')+'" data-act="mod" data-v="'+k+'">'+MODS[k].label+'</button>').join('');
+  const subs=SUBS[m].map(k=>'<button class="chip'+(sub===k?' on':'')+'" data-act="sub" data-v="'+k+'">'+SUBL[k]+'</button>').join('');
+  const cats=m==='devoir'?DCATS:m==='surprise'?SCATS:CATS;
+  const filt='<div class="fl"><select class="in" data-f="fcat"><option value="">Catégorie</option>'+cats.map(c=>'<option'+(S.fcat===c?' selected':'')+'>'+esc(c)+'</option>').join('')+'</select>'+
+   (M.prioOpts.length?'<select class="in" data-f="fprio"><option value="">'+(m==='probleme'?'Risque':'Priorité')+'</option>'+M.prioOpts.map(c=>'<option'+(S.fprio===c?' selected':'')+'>'+c+'</option>').join('')+'</select>':'<span></span>')+
+   '<select class="in" data-f="fstat"><option value="">Statut</option>'+M.statuts.map(c=>'<option'+(S.fstat===c?' selected':'')+'>'+c+'</option>').join('')+'</select></div>';
+  return '<div class="top"><h1>Mes activités</h1><div class="chips">'+chips+'</div><div class="chips sub" style="margin-top:8px">'+subs+'</div>'+
+   (sub!=='cal'?'<div class="row" style="margin-top:8px"><input class="in" id="q" placeholder="Rechercher dans '+M.label.toLowerCase()+'…" value="'+esc(S.q)+'"><button class="ib" data-act="tf" aria-label="Filtres">'+ic('filter')+'</button></div>'+(S.showF?filt:''):'')+'</div>'+
+   '<div class="wrap" id="listbox" style="margin-top:10px">'+vList()+'</div>';
+}
+function filtered(m){
+  const M=MODS[m],sub=S.sub[m];let a=list(m);
+  if(sub==='histo')a=a.filter(r=>isDone(m,r));else if(sub==='encours'||sub==='jour')a=a.filter(r=>!isDone(m,r));
+  if(sub==='jour')a=a.filter(r=>r.date_limite&&r.date_limite<=today());
+  if(S.fcat)a=a.filter(r=>r.categorie===S.fcat);
+  if(S.fprio&&M.prioK)a=a.filter(r=>r[M.prioK]===S.fprio);
+  if(S.fstat)a=a.filter(r=>r.statut===S.fstat);
+  const q=S.q.trim().toLowerCase();
+  if(q)a=a.filter(r=>Object.values(r).filter(v=>typeof v==='string').join(' ').toLowerCase().includes(q));
+  if(sub==='histo')a.sort((x,y)=>(y.doneAt||y.updated||'')<(x.doneAt||x.updated||'')?-1:1);
+  else if(M.dateK==='date_limite')a.sort((x,y)=>(x.date_limite||'9')<(y.date_limite||'9')?-1:1);
+  else a.sort((x,y)=>(y.updated||'')<(x.updated||'')?-1:1);
+  return a;
+}
+function vList(){
+  const m=S.mod,sub=S.sub[m];
+  if(sub==='cal')return vCal();
+  const a=filtered(m);
+  const msg=sub==='histo'?'Aucun élément dans l\'historique.':sub==='jour'?'Aucun devoir pour aujourd\'hui ni en retard.':'Rien ici pour l\'instant. Appuie sur + pour ajouter.';
+  return a.length?a.map(r=>vCard(m,r)).join(''):'<div class="empty">'+msg+'</div>';
+}
+function vCard(m,r){
+  const M=MODS[m],done=isDone(m,r),late=overdue(m,r);
+  const badges=[];
+  if(r.categorie)badges.push('<span class="b">'+esc(r.categorie)+'</span>');
+  if(M.prioK&&r[M.prioK])badges.push('<span class="b p'+Math.max(0,M.prioOpts.indexOf(r[M.prioK]))+'">'+esc(r[M.prioK])+'</span>');
+  if(m==='probleme'&&r.horizon)badges.push('<span class="b p1">'+esc(r.horizon)+'</span>');
+  if(m==='surprise'&&r.nature)badges.push('<span class="b '+(r.nature==='Négative'?'p3':r.nature==='Positive'?'p1':'p0')+'">'+esc(r.nature)+'</span>');
+  if(m==='surprise'&&r.souvenir)badges.push('<span class="b p2">★ Souvenir</span>');
+  badges.push('<span class="b p0">'+esc(r.statut||'')+'</span>');
+  let meta='';
+  if(m==='devoir'&&r.date_limite)meta='<span class="'+(late?'late':'')+'">'+(late?'En retard · ':'Échéance ')+fd(r.date_limite)+(r.heure?' à '+esc(r.heure):'')+'</span>';
+  else if(m==='probleme'&&r.date_suivi)meta='Suivi : '+fd(r.date_suivi);
+  else if(m==='surprise'&&r.date)meta=fd(r.date);
+  else meta='Enregistré le '+fd(r.created.slice(0,10));
+  const lead=m==='devoir'?'<button class="ck'+(done?' on':'')+'" data-act="toggle" data-m="'+m+'" data-id="'+esc(r.id)+'" aria-label="Terminer">'+(done?ic('check'):'')+'</button>':'';
+  const quick=(m!=='devoir'&&!done)?'<button class="mini" data-act="finish" data-m="'+m+'" data-id="'+esc(r.id)+'" style="margin-top:8px">✓ '+(m==='surprise'?'Marquer traitée':'Marquer résolu')+'</button>':'';
+  return '<div class="card"><div class="row">'+lead+'<div class="grow" data-act="edit" data-m="'+m+'" data-id="'+esc(r.id)+'" style="cursor:pointer"><div class="t"'+(done&&m==='devoir'?' style="text-decoration:line-through;opacity:.6"':'')+'>'+esc(title(r))+'</div>'+
+   (r.description?'<div class="d">'+esc(r.description.slice(0,110))+(r.description.length>110?'…':'')+'</div>':'')+'<div class="d">'+meta+'</div><div class="badges">'+badges.join('')+'</div></div></div>'+quick+'</div>';
+}
+function vCal(){
+  const c=S.cal,y=c.getFullYear(),mo=c.getMonth(),T=today();
+  const first=(new Date(y,mo,1).getDay()+6)%7,dim=new Date(y,mo+1,0).getDate();
+  const dv=list('devoir').filter(r=>r.date_limite);const has={};dv.forEach(r=>{if(!isDone('devoir',r))has[r.date_limite]=1});
+  let cells=['L','M','M','J','V','S','D'].map(d=>'<div class="h">'+d+'</div>').join('');
+  for(let i=0;i<first;i++)cells+='<span></span>';
+  for(let d=1;d<=dim;d++){const s=y+'-'+pad(mo+1)+'-'+pad(d);cells+='<button data-act="day" data-v="'+s+'" class="'+(S.calDay===s?'sel ':'')+(s===T?'td':'')+'">'+d+(has[s]?'<i></i>':'')+'</button>'}
+  const day=dv.filter(r=>r.date_limite===S.calDay).sort((a,b)=>(a.heure||'')<(b.heure||'')?-1:1);
+  return '<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:10px"><button class="ib" data-act="cm" data-v="-1" aria-label="Mois précédent">'+ic('left')+'</button><b>'+esc(cap(c.toLocaleDateString('fr-FR',{month:'long',year:'numeric'})))+'</b><button class="ib" data-act="cm" data-v="1" aria-label="Mois suivant">'+ic('right')+'</button></div><div class="cal">'+cells+'</div></div>'+
+   '<h3>'+esc(cap(pd(S.calDay).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})))+'</h3>'+(day.length?day.map(r=>vCard('devoir',r)).join(''):'<div class="empty">Aucun devoir ce jour-là.</div>');
+}
+function vForm(){
+  const {m,id,d}=S.form,M=MODS[m],isNew=!id;
+  let h='<div class="sheet"><div><div class="sh"><button class="ib" data-act="close" aria-label="Retour">'+ic('back')+'</button><h2>'+(isNew?'Nouveau ':'')+cap(M.one)+'</h2></div><form id="f" onsubmit="return false">';
+  M.fields.forEach(f=>{
+    if(f.sec){h+='<div class="sec">'+f.sec+'</div>';return}
+    const v=d[f.k]!=null?d[f.k]:'';let inp='';
+    if(f.type==='text')inp='<input class="in" name="'+f.k+'" value="'+esc(v)+'" placeholder="'+esc(f.ph||'')+'">';
+    else if(f.type==='area')inp='<textarea class="in" name="'+f.k+'">'+esc(v)+'</textarea>';
+    else if(f.type==='date')inp='<input class="in" type="date" name="'+f.k+'" value="'+esc(v)+'">'+(f.quick?'<div class="row" style="margin-top:8px;gap:6px"><button type="button" class="mini" data-act="qd" data-v="0">Aujourd\'hui</button><button type="button" class="mini" data-act="qd" data-v="1">Demain</button><button type="button" class="mini" data-act="qd" data-v="7">+ 7 jours</button></div>':'');
+    else if(f.type==='time')inp='<input class="in" type="time" name="'+f.k+'" value="'+esc(v)+'">';
+    else if(f.type==='check'){h+='<label class="tog"><span class="lab" style="margin:0">'+f.label+'</span><input type="checkbox" name="'+f.k+'"'+(d[f.k]?' checked':'')+'></label>';return}
+    else{const opts=f.type==='statut'?M.statuts:f.opts;inp='<select class="in" name="'+f.k+'">'+(f.type==='sel'&&!f.def?'<option value="">—</option>':'')+opts.map(o=>'<option'+(v===o?' selected':'')+'>'+esc(o)+'</option>').join('')+'</select>'}
+    h+='<label class="lab">'+f.label+(f.req?' *':'')+'</label>'+inp;
+  });
+  if(!isNew){
+    h+='<div class="hist"><div>Enregistré le '+fd(d.created.slice(0,10))+'</div>'+((d.reports||[]).map(r=>'<div>↪ Reporté du '+fd(r.from)+' au '+fd(r.to)+'</div>').join(''))+'</div>';
+  }
+  h+=vFormAI();
+  h+='<button class="btn" data-act="save">Enregistrer</button>';
+  if(!isNew)h+='<button class="btn del" data-act="delask">Supprimer</button>';
+  return h+'</form></div></div>';
+}
+function periodData(){
+  const per=S.per,now=new Date(),B=[];
+  for(let i=5;i>=0;i--){
+    let a,b,l;
+    if(per==='jour'){a=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i);b=new Date(a.getFullYear(),a.getMonth(),a.getDate()+1);l=a.toLocaleDateString('fr-FR',{weekday:'short'}).slice(0,3)}
+    else if(per==='sem'){const dow=(now.getDay()+6)%7;a=new Date(now.getFullYear(),now.getMonth(),now.getDate()-dow-7*i);b=new Date(a.getFullYear(),a.getMonth(),a.getDate()+7);l='S'+(i===0?'0':'-'+i)}
+    else if(per==='mois'){a=new Date(now.getFullYear(),now.getMonth()-i,1);b=new Date(a.getFullYear(),a.getMonth()+1,1);l=a.toLocaleDateString('fr-FR',{month:'short'}).replace('.','')}
+    else{a=new Date(now.getFullYear()-i,0,1);b=new Date(a.getFullYear()+1,0,1);l=String(a.getFullYear())}
+    B.push({a,b,l});
+  }
+  return B;
+}
+function vStats(){
+  const so=list('souci'),pr=list('probleme'),dv=list('devoir'),su=list('surprise'),T=today();
+  const kp=[[so.length,'Soucis enregistrés'],[so.filter(r=>isDone('souci',r)).length,'Soucis résolus'],[pr.filter(r=>r.horizon==='Futur').length,'Problèmes anticipés'],[dv.filter(r=>isDone('devoir',r)).length,'Devoirs accomplis'],[dv.filter(r=>overdue('devoir',r)).length,'Devoirs en retard'],[su.filter(r=>r.nature==='Positive').length+' / '+su.filter(r=>r.nature==='Négative').length,'Surprises + / −']];
+  const B=periodData();
+  const all=Object.values(S.db).filter(r=>r.type&&MODS[r.type]);
+  const inB=(iso,b)=>{if(!iso)return false;const t=new Date(iso);return t>=b.a&&t<b.b};
+  B.forEach(b=>{b.done=all.filter(r=>inB(r.doneAt,b)).length;b.created=all.filter(r=>inB(r.created,b)).length});
+  const cur=B[B.length-1],max=Math.max(1,...B.map(b=>b.done));
+  const pl={jour:'Journalier',sem:'Hebdomadaire',mois:'Mensuel',an:'Annuel'};
+  const curLab={jour:'aujourd\'hui',sem:'cette semaine',mois:'ce mois',an:'cette année'}[S.per];
+  const dvDone=dv.filter(r=>inB(r.doneAt,cur)).length,dvDue=dv.filter(r=>!isDone('devoir',r)&&r.date_limite&&r.date_limite>=ymd(cur.a)&&r.date_limite<ymd(cur.b)).length;
+  const rate=dvDone+dvDue?Math.round(100*dvDone/(dvDone+dvDue)):0;
+  const prev=B[B.length-2];
+  const evo=cur.done>prev.done?'📈 Tu avances plus que la période précédente.':cur.done===prev.done?'Même rythme que la période précédente.':'Un peu moins que la période précédente : choisis une petite action à terminer.';
+  return '<div class="top"><h1>Analyse et bilan</h1></div><div class="wrap" id="iabox">'+vIA()+'<div class="sg" style="margin-top:12px">'+kp.map(k=>'<div class="card"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>').join('')+'</div>'+
+  '<h3>Bilan</h3><div class="chips sub">'+Object.keys(pl).map(k=>'<button class="chip'+(S.per===k?' on':'')+'" data-act="per" data-v="'+k+'">'+pl[k]+'</button>').join('')+'</div>'+
+  '<div class="card" style="margin-top:10px"><div class="t">Éléments accomplis (6 dernières périodes)</div><div class="bars" role="img" aria-label="Éléments accomplis par période">'+B.map(b=>'<div class="bar" title="'+b.done+' accompli(s)"><b>'+b.done+'</b><div style="height:'+Math.round(100*b.done/max)+'%"></div>'+esc(b.l)+'</div>').join('')+'</div></div>'+
+  '<div class="card"><div class="t">Bilan '+curLab+'</div><div class="d" style="font-size:14px;margin-top:6px">'+cur.created+' élément(s) ajouté(s) · '+cur.done+' accompli(s)</div><div class="d" style="font-size:14px">Devoirs terminés : '+dvDone+' · restants : '+dvDue+'</div><div class="prog" aria-label="Taux de réalisation"><div style="width:'+rate+'%"></div></div><div class="d">Taux de réalisation des devoirs : '+rate+' %</div><div class="d" style="margin-top:8px">'+evo+'</div></div></div>';
+}
+function vProfil(){
+  let out=vProfil0();
+  if(SA){
+    out=out.replace(/<h3>Synchronisation[\s\S]*?(?=<h3>Mes données)/,'<h3>Sauvegarde et transfert</h3><div class="card"><div class="d">Dans cette version, tes données sont enregistrées sur <b>cet appareil</b> (navigateur). Pour les retrouver sur un autre téléphone : exporte une sauvegarde, envoie-la-toi, puis restaure-la là-bas.</div><button class="btn alt" data-act="csv">📅 Exporter mes devoirs vers l\'agenda</button><div class="d" style="margin-top:6px">Fichier compatible avec l\'import de Google Agenda.</div></div>');
+    out=out.replace(/ \(compte Claude\)\. Mode local\./,'. Elles restent sur cet appareil.');
+  }
+  return out;
+}
+function vProfil0(){
+  const p=profile(),st=settings();
+  return '<div class="top"><h1>Profil et paramètres</h1></div><div class="wrap"><div class="card"><div class="row"><div class="avatar" style="width:64px;height:64px">'+(p.photo?'<img alt="" src="'+esc(p.photo)+'">':ic('user'))+'</div><div class="grow"><label class="mini" style="display:inline-block;cursor:pointer">Photo (facultatif)<input type="file" accept="image/*" id="ph" style="display:none"></label>'+(p.photo?' <button class="mini" data-act="rmphoto">Retirer</button>':'')+'</div></div>'+
+  '<label class="lab">Prénom</label><input class="in" id="pf_p" value="'+esc(p.prenom||'')+'"><label class="lab">Nom</label><input class="in" id="pf_n" value="'+esc(p.nom||'')+'"><button class="btn" data-act="saveprof" style="margin-top:16px">Enregistrer le profil</button></div>'+
+  '<h3>Préférences</h3><div class="card"><div class="tog"><span><b>Thème sombre</b></span><input type="checkbox" id="th"'+(st.theme==='dark'?' checked':'')+'></div><div class="tog"><span><b>Rappels sur l\'accueil</b><div class="d">Devoirs du jour et en retard</div></span><input type="checkbox" id="rm"'+(st.remind!==false?' checked':'')+'></div></div>'+
+  '<h3>Synchronisation avec mon téléphone</h3><div class="card"><div class="row"><div class="grow"><div class="t">'+esc(syncLabel())+'</div><div class="d">'+(S.lastSync?'Dernière synchronisation : '+esc(new Date(S.lastSync).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})):'Pas encore synchronisé')+'</div></div></div><button class="btn" data-act="syncnow" style="margin-top:12px"'+(S.pulling?' disabled':'')+'>🔄 Synchroniser maintenant</button><div class="d" style="margin-top:12px">Ouvre MA VIE avec le <b>même compte Claude</b> sur ton téléphone, ta tablette ou ton ordinateur : tes données s\'y retrouvent. Hors connexion, tes ajouts sont gardés puis envoyés au retour du réseau.</div>'+((S.dl||SA)?'<button class="btn alt" data-act="csv">📅 Exporter mes devoirs vers l\'agenda du téléphone</button><div class="d" style="margin-top:6px">Fichier compatible avec l\'import de Google Agenda.</div>':'')+'</div>'+
+  '<h3>Mes données</h3><div class="card"><div class="d">Tes données sont enregistrées automatiquement et ne sont visibles que par toi (compte Claude). '+esc(syncLabel())+'.</div><button class="btn alt" data-act="export">Exporter mes données</button><label class="btn alt" style="cursor:pointer">Restaurer une sauvegarde<input type="file" accept=".json,application/json" id="imp" style="display:none"></label>'+(S.exportTxt?'<pre class="ex">'+esc(S.exportTxt)+'</pre>':'')+'<button class="btn del" data-act="wipeask">Supprimer toutes mes données</button></div>'+
+  '<p class="d" style="text-align:center;margin-top:18px">MA VIE · version 1 · Comprendre aujourd\'hui, préparer demain, améliorer sa vie.</p></div>';
+}
+
+/* ========== Actions ========== */
+function newData(m){
+  const d={id:m+'_'+uid8(),type:m,created:nowISO()};
+  MODS[m].fields.forEach(f=>{if(f.k){if(f.type==='statut')d[f.k]=MODS[m].statuts[0];else if(f.def)d[f.k]=f.def==='today'?today():f.def}});
+  return d;
+}
+function openForm(m,id){const d=id?JSON.parse(JSON.stringify(S.db[id])):newData(m);S.form={m,id:id||null,d};S.formAI=null;S.formScroll=1;render();S.formScroll=0}
+function readForm(){
+  const {m,d}=S.form,M=MODS[m],f=document.getElementById('f');if(!f)return null;
+  const o=Object.assign({},d);
+  M.fields.forEach(x=>{if(!x.k)return;const el=f.elements[x.k];if(!el)return;o[x.k]=x.type==='check'?el.checked:el.value.trim()});
+  return o;
+}
+function stamp(m,o,prev){
+  const was=prev?MODS[m].done.includes(prev.statut):false,now=MODS[m].done.includes(o.statut);
+  if(now&&!was)o.doneAt=nowISO();else if(!now)delete o.doneAt;
+  if(m==='devoir'&&prev&&prev.date_limite&&o.date_limite&&prev.date_limite!==o.date_limite){
+    o.reports=(prev.reports||[]).concat([{from:prev.date_limite,to:o.date_limite,at:nowISO()}]);
+  }
+}
+function confirmBox(msg,yes,label){
+  const e=document.createElement('div');e.className='modal';
+  e.innerHTML='<div><p style="margin:0 0 16px;font-weight:600">'+esc(msg)+'</p><button class="btn del" style="margin:0" id="cy">'+esc(label||'Supprimer')+'</button><button class="btn alt" id="cn">Annuler</button></div>';
+  document.body.appendChild(e);
+  e.querySelector('#cn').onclick=()=>e.remove();
+  e.querySelector('#cy').onclick=()=>{e.remove();yes()};
+}
+const A={
+ tab(v){S.tab=v;S.form=null;window.scrollTo(0,0);render()},
+ open(v){S.mod=v;S.tab='act';S.q='';S.fcat=S.fprio=S.fstat='';S.showF=false;window.scrollTo(0,0);render()},
+ mod(v){S.mod=v;S.q='';S.fcat=S.fprio=S.fstat='';render()},
+ sub(v){S.sub[S.mod]=v;render()},
+ tf(){S.showF=!S.showF;render()},
+ new(){if(S.sub[S.mod]==='cal'){S.sub[S.mod]='encours'}openForm(S.mod,null);},
+ edit(v,el){openForm(el.dataset.m,el.dataset.id)},
+ close(){S.form=null;render()},
+ qd(v){const i=document.querySelector('#f [name=date_limite]');if(i)i.value=addDays(today(),Number(v))},
+ save(){
+  const o=readForm();if(!o)return;const {m,id}=S.form,M=MODS[m];
+  const req=M.fields.find(f=>f.req);if(req&&!o[req.k]){toast('Le titre est obligatoire');return}
+  stamp(m,o,id?S.db[id]:null);put(o);S.form=null;render();toast('Enregistré ✔');
+ },
+ delask(){const {m,id}=S.form;confirmBox('Supprimer définitivement ce '+MODS[m].one+' ?',()=>{del(id);S.form=null;render();toast('Supprimé')})},
+ toggle(v,el){const r=S.db[el.dataset.id];if(!r)return;const o=Object.assign({},r);o.statut=isDone('devoir',r)?'À faire':'Terminé';stamp('devoir',o,r);put(o);render()},
+ finish(v,el){const m=el.dataset.m,r=S.db[el.dataset.id];if(!r)return;const o=Object.assign({},r);o.statut=MODS[m].done[0];stamp(m,o,r);put(o);render();toast('Déplacé dans l\'historique')},
+ day(v){S.calDay=v;render()},
+ cm(v){S.cal=new Date(S.cal.getFullYear(),S.cal.getMonth()+Number(v),1);render()},
+ per(v){S.per=v;render()},
+ onboard(){const p=document.getElementById('ob_p').value.trim();if(!p){toast('Entre ton prénom');return}put(Object.assign({},profile(),{prenom:p,nom:document.getElementById('ob_n').value.trim()}));render()},
+ saveprof(){const p=document.getElementById('pf_p').value.trim();if(!p){toast('Le prénom est obligatoire');return}put(Object.assign({},profile(),{prenom:p,nom:document.getElementById('pf_n').value.trim()}));render();toast('Profil enregistré ✔')},
+ rmphoto(){const p=Object.assign({},profile());delete p.photo;put(p);render()},
+ async export(){
+  const data={app:'MA VIE',exporte_le:nowISO(),profil:profile(),donnees:Object.values(S.db).filter(r=>r.type&&MODS[r.type])};
+  S.exportTxt=JSON.stringify(data,null,1);render();
+  try{await saveFile('ma-vie-sauvegarde.json',S.exportTxt,'application/json');toast('Sauvegarde prête ✔');return}catch(e){if(e&&e.code==='declined')return}
+  try{await navigator.clipboard.writeText(S.exportTxt);toast('Copié dans le presse-papiers')}catch(e){toast('Sélectionne et copie le texte ci-dessous')}
+ },
+ wipeask(){confirmBox('Supprimer TOUTES tes données (soucis, problèmes, devoirs, surprises, profil) ? Cette action est définitive.',()=>{Object.keys(S.db).forEach(id=>del(id));S.exportTxt='';render();toast('Données supprimées')},'Tout supprimer')}
+};
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]');if(!el)return;
+  const a=A[el.dataset.act];if(a){e.preventDefault();a(el.dataset.v,el)}
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='q'){S.q=e.target.value;const b=document.getElementById('listbox');if(b)b.innerHTML=vList()}
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset&&t.dataset.f){S[t.dataset.f]=t.value;const b=document.getElementById('listbox');if(b)b.innerHTML=vList()}
+  else if(t.id==='th'){put(Object.assign({},settings(),{theme:t.checked?'dark':'light'}));applyTheme()}
+  else if(t.id==='rm'){put(Object.assign({},settings(),{remind:t.checked}))}
+  else if(t.id==='imp'&&t.files[0]){
+    const fr=new FileReader();fr.onload=()=>{try{
+      const d=JSON.parse(fr.result);let n=0;
+      (Array.isArray(d.donnees)?d.donnees:[]).forEach(r=>{if(r&&r.id&&MODS[r.type]&&r.created){put(r);n++}});
+      if(d.profil&&d.profil.prenom)put(Object.assign({},profile(),d.profil,{id:'_profile',type:'profile'}));
+      render();toast(n+' élément(s) restauré(s) ✔')}catch(e){toast('Fichier de sauvegarde invalide')}};
+    fr.readAsText(t.files[0]);t.value='';
+  }
+  else if(t.id==='ph'&&t.files[0]){
+    const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),s=Math.min(im.width,im.height);x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,128,128);put(Object.assign({},profile(),{photo:c.toDataURL('image/jpeg',.8)}));render()};im.src=fr.result};fr.readAsDataURL(t.files[0]);
+  }
+});
+/* ========== Suivi IA ========== */
+const SYS="Tu es l'assistant de réflexion de l'application MA VIE (organisation de vie et développement personnel). Réponds en français, avec un ton bienveillant, concret et simple. Tu aides l'utilisateur à comprendre, planifier et agir : tu ne décides JAMAIS à sa place, tu proposes plusieurs options avec avantages et inconvénients et tu lui laisses le choix. Appuie-toi uniquement sur ses notes, sans inventer de faits. Pour la santé, le droit ou la finance, reste prudent et conseille de consulter un professionnel si nécessaire. Si les notes expriment une détresse grave, encourage avec douceur à en parler à un proche ou à un professionnel. Réponds UNIQUEMENT par un objet JSON valide, sans texte autour ni balises de code.";
+const GFMT='{"resume":"3 à 4 phrases sur la situation globale","priorites":[{"element":"titre exact d\'un élément","pourquoi":"","premiere_action":""}],"liens":["constat reliant plusieurs éléments (causes communes, effets en chaîne)"],"solutions":[{"element":"titre exact","options":[{"titre":"","avantages":"","inconvenients":""}]}],"risques":["risque à anticiper"],"taches":[{"titre":"action concrète","priorite":"Faible|Moyen|Élevé|Urgent","jours":3}],"encouragement":"1 phrase"}. Limites : priorites max 4, liens max 3, solutions max 4 éléments avec 2 à 3 options chacun, risques max 3, taches max 5 (jours = nombre de jours avant l\'échéance).';
+const IFMT='{"causes":["causes possibles, max 4"],"consequences":["conséquences possibles, max 4"],"solutions":[{"titre":"","avantages":"","inconvenients":""}],"conseil":"solution à envisager en premier, formulée comme une suggestion","plan":[{"titre":"étape concrète","jours":2}],"risques":["risques à surveiller, max 3"]}. Donne 3 solutions et 3 à 4 étapes de plan (jours = délai en jours).';
+const FM={souci:{causes:'c_pourquoi',consequences:'q_futures',solutions:'s_possibles',plan:'s_action'},probleme:{causes:'causes',consequences:'consequences',solutions:'preventives',plan:'plan'},surprise:{consequences:'consequences',solutions:'reaction',plan:'actions'},devoir:{plan:'description'}};
+const arr=x=>Array.isArray(x)?x:[];
+const sx=x=>esc(typeof x==='string'?x:x==null?'':String(x));
+function compact(r){const o={};for(const k in r){if(['id','type','created','updated','reports','photo','doneAt'].includes(k))continue;const v=r[k];if(v===''||v==null||v===false)continue;o[k]=typeof v==='string'?v.slice(0,300):v}return o}
+function dataset(){const out={};MK.forEach(m=>{out[m]=list(m).sort((a,b)=>(b.updated||'')<(a.updated||'')?-1:1).slice(0,25).map(r=>Object.assign({enregistre:r.created.slice(0,10)},compact(r)))});return out}
+function parseJ(t){const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<=a)throw new Error('format');return JSON.parse(t.slice(a,b+1))}
+async function ask(prompt){const r=await S.ai(prompt,{modelTier:'default',cache:false});return parseJ(r.text||'')}
+const errMsg=e=>e&&e.code==='not_granted'?"L'IA n'est pas autorisée sur cette page.":e&&e.code==='rate_limited'?'Trop de demandes. Réessaie dans une minute.':"L'analyse a échoué. Vérifie ta connexion et réessaie.";
+const newsCount=()=>{const l=S.db.ia_last;return Object.values(S.db).filter(x=>x.type&&MODS[x.type]&&(!l||(x.updated||'')>l.at)).length};
+function mkTask(titre,prio,jours){
+  const d=newData('devoir');d.titre=String(titre||'Action').slice(0,140);d.description='Suggéré par le suivi IA';d.categorie='Personnel';
+  d.priorite=PRIO.includes(prio)?prio:'Moyen';d.date_limite=addDays(today(),Math.min(365,Math.max(0,Math.round(Number(jours))||3)));put(d);
+}
+const li=a=>arr(a).length?'<ul class="ul">'+arr(a).map(x=>'<li>'+sx(x)+'</li>').join('')+'</ul>':'';
+const opts=a=>arr(a).map(o=>'<div class="aib"><b>'+sx(o&&o.titre)+'</b>'+(o&&o.avantages?'<div class="okc">＋ '+sx(o.avantages)+'</div>':'')+(o&&o.inconvenients?'<div class="koc">－ '+sx(o.inconvenients)+'</div>':'')+'</div>').join('');
+/* ===== Suivi intelligent local (sans serveur) ===== */
+const TPL={
+ "Financier":{causes:["Dépenses plus élevées que prévu","Revenus irréguliers ou en retard","Pas de budget ni de marge de sécurité"],cons:["Retards de paiement ou pénalités","Stress et tensions autour de l'argent"],
+  sols:[["Faire un budget simple du mois","Tu vois où part l'argent","Demande de la discipline"],["Négocier un délai ou un échéancier","Soulage vite la pression","Dépend de l'autre partie"],["Chercher un revenu complémentaire","Agrandit ta marge","Demande du temps et de l'énergie"]],
+  plan:["Lister toutes tes dépenses du mois","Contacter la personne concernée pour proposer un délai","Fixer un montant à mettre de côté chaque semaine"],risk:"Les dettes ou retards peuvent grossir si rien n'est décidé."},
+ "Professionnel":{causes:["Charge de travail ou objectifs mal définis","Manque de communication avec l'équipe ou le responsable","Compétence ou outil qui manque"],cons:["Baisse de performance ou de motivation","Tensions au travail"],
+  sols:[["En parler franchement avec ton responsable","Clarifie les attentes","Demande de choisir le bon moment"],["Te former sur le point qui bloque","Renforce ta position à long terme","Prend du temps"],["Réorganiser tes priorités de la semaine","Effet rapide","Ne règle pas la cause de fond"]],
+  plan:["Écrire précisément ce qui bloque","Prévoir un échange avec la personne concernée","Planifier une première action cette semaine"],risk:"Le blocage peut s'installer et affecter tes résultats."},
+ "Familial":{causes:["Manque de dialogue ou de temps ensemble","Attentes différentes entre proches","Contraintes de la vie quotidienne"],cons:["Tensions ou incompréhensions","Fatigue et culpabilité"],
+  sols:[["Organiser une discussion calme et sans reproches","Rétablit la communication","Demande du courage et un bon moment"],["Se répartir clairement les responsabilités","Allège la charge de chacun","Demande de s'accorder"],["Demander l'avis d'une personne de confiance","Apporte du recul","Dépend de la personne choisie"]],
+  plan:["Choisir un moment calme pour en parler","Noter ce que tu veux dire et ce que tu veux entendre","Convenir d'une petite action commune"],risk:"Les non-dits peuvent s'accumuler."},
+ "Relationnel":{causes:["Malentendu ou message mal interprété","Limites jamais exprimées","Distance ou manque d'échanges"],cons:["Éloignement ou conflit","Stress dans tes relations"],
+  sols:[["Clarifier la situation par un échange direct","Évite les suppositions","Peut être inconfortable"],["Poser une limite claire et respectueuse","Protège ton énergie","Peut surprendre l'autre"],["Prendre du recul quelques jours","Calme les émotions","Ne règle pas le fond seul"]],
+  plan:["Écrire ce qui s'est passé, faits seulement","Décider de ce que tu souhaites obtenir","Proposer un échange"],risk:"Le malentendu peut devenir un conflit durable."},
+ "Santé et bien-être":{causes:["Rythme de vie, sommeil ou stress","Habitudes difficiles à tenir","Manque de suivi"],cons:["Fatigue et baisse d'énergie","Impact sur le travail et le moral"],
+  sols:[["Consulter un professionnel de santé si les signes persistent","Avis fiable","Demande un rendez-vous"],["Installer une petite routine (sommeil, marche, repas)","Progrès durable","Il faut tenir dans le temps"],["En parler à un proche","Soutien moral","Ne remplace pas un avis médical"]],
+  plan:["Noter les signes et leur fréquence","Prendre rendez-vous si besoin","Choisir une habitude simple à commencer demain"],risk:"Ignorer des signes persistants peut aggraver la situation : demande un avis professionnel."},
+ "Personnel":{causes:["Objectif flou ou trop grand","Manque de temps ou d'organisation","Doute ou peur de mal faire"],cons:["Procrastination et frustration","Projets qui n'avancent pas"],
+  sols:[["Découper en petites étapes de 15 minutes","Plus facile de démarrer","Les progrès semblent lents"],["Demander conseil à quelqu'un d'expérience","Gain de temps","Dépend de l'avis reçu"],["Fixer une date limite réaliste","Crée de l'élan","Peut mettre la pression"]],
+  plan:["Écrire le résultat voulu en une phrase","Lister 3 petites étapes","Faire la première étape aujourd'hui"],risk:"Sans date ni première étape, le sujet reste en suspens."}
+};
+TPL["Autre"]=TPL["Personnel"];
+function tplFor(m,r){
+  let c=r.categorie||"";
+  if(m==="surprise"){c=({"Dépense imprévue":"Financier","Rentrée d'argent":"Financier","Opportunité professionnelle":"Professionnel","Événement familial":"Familial","Rencontre inattendue":"Relationnel"})[c]||"Personnel"}
+  if(m==="devoir"&&!TPL[c])c="Personnel";
+  return TPL[c]||TPL["Autre"];
+}
+function scoreOf(m,r){
+  const T=today();let s=0;const M=MODS[m];
+  if(M.prioK){const pi=M.prioOpts.indexOf(r[M.prioK]);if(pi>=0)s+=pi+1}
+  if(m==="souci"){if(r.statut==="Non résolu")s+=1;if(!r.s_action&&!r.s_choisie)s+=1}
+  if(m==="probleme"){if(r.date_suivi&&r.date_suivi<T)s+=2;if(r.horizon==="Actuel")s+=1}
+  if(m==="devoir"){if(r.date_limite&&r.date_limite<T)s+=3;else if(r.date_limite===T)s+=2}
+  if(m==="surprise")s=r.nature==="Négative"?2:0.5;
+  return s;
+}
+function whyOf(m,r){
+  const T=today(),a=[],pk=MODS[m].prioK;
+  if(pk&&["Urgent","Élevé","Critique"].includes(r[pk]))a.push((m==="probleme"?"risque ":"priorité ")+r[pk].toLowerCase());
+  if(m==="devoir"&&r.date_limite){const d=Math.round((pd(T)-pd(r.date_limite))/864e5);if(d>0)a.push("en retard de "+d+" jour"+(d>1?"s":""));else if(d===0)a.push("à faire aujourd'hui")}
+  if(m==="probleme"&&r.date_suivi&&r.date_suivi<T)a.push("date de suivi dépassée");
+  if(m==="souci"&&!r.s_action&&!r.s_choisie)a.push("aucune action prévue pour l'instant");
+  if(m==="surprise"&&r.nature==="Négative")a.push("surprise négative à traiter");
+  if(r.statut==="Non résolu")a.push("non résolu");
+  return cap(MODS[m].one)+" : "+(a.join(", ")||"à suivre")+".";
+}
+function firstAct(m,r){
+  if(m==="souci"&&(r.s_action||r.s_choisie))return "Passe à l'action prévue : "+(r.s_action||r.s_choisie).slice(0,140);
+  if(m==="probleme"&&r.plan)return "Lance ton plan : "+r.plan.slice(0,140);
+  if(m==="devoir")return "Termine-le ou replanifie-le aujourd'hui avec une nouvelle date réaliste.";
+  if(m==="surprise")return r.decision?"Applique ta décision : "+r.decision.slice(0,140):"Décide comment réagir et note ta décision.";
+  return tplFor(m,r).plan[0];
+}
+const STOP=new Set(["avec","dans","pour","mais","cette","plus","tout","tous","sans","faire","être","avoir","chez","vers","leur","elle","nous","vous","sont","comme","très","aussi","encore","depuis","après","avant","cela","fait","faut","quand","parce","entre"]);
+function localAnalyze(){
+  const T=today(),all=[];
+  MK.forEach(m=>list(m).filter(r=>!isDone(m,r)).forEach(r=>all.push({m,r,s:scoreOf(m,r)})));
+  const cnt=m=>all.filter(x=>x.m===m).length;
+  const late=all.filter(x=>x.m==="devoir"&&x.r.date_limite&&x.r.date_limite<T).length;
+  const top=all.slice().sort((a,b)=>b.s-a.s).slice(0,4);
+  const cats={};all.forEach(x=>{if(x.r.categorie&&x.m!=="surprise")cats[x.r.categorie]=(cats[x.r.categorie]||0)+1});
+  const topCat=Object.keys(cats).sort((a,b)=>cats[b]-cats[a])[0];
+  if(!all.length)return {resume:"Rien d'ouvert pour l'instant : bravo ! Note ce qui te préoccupe pour que le suivi puisse t'aider.",priorites:[],liens:[],solutions:[],risques:[],taches:[],encouragement:"Continue à noter régulièrement : c'est comme ça qu'on garde le recul."};
+  const resume="Tu as "+cnt("souci")+" souci(s) ouvert(s), "+cnt("probleme")+" problème(s) en cours, "+cnt("devoir")+" devoir(s) à faire"+(late?" (dont "+late+" en retard)":"")+" et "+cnt("surprise")+" surprise(s) à traiter."+(topCat&&cats[topCat]>1?" La catégorie « "+topCat+" » revient le plus : une action ici aura probablement le plus d'effet.":"");
+  const priorites=top.map(x=>({element:title(x.r),pourquoi:whyOf(x.m,x.r),premiere_action:firstAct(x.m,x.r)}));
+  const liens=[];
+  Object.keys(cats).filter(c=>cats[c]>1).slice(0,2).forEach(c=>liens.push(cats[c]+" éléments ouverts dans « "+c+" » : regarde s'ils ont une cause commune."));
+  const wm={};all.forEach(x=>{new Set((((x.r.titre||"")+" "+(x.r.description||"")).toLowerCase().match(/[a-zà-ÿ]{5,}/g))||[]).forEach(w=>{if(!STOP.has(w))(wm[w]=wm[w]||[]).push(x)})});
+  Object.keys(wm).filter(w=>wm[w].length>1).sort((a,b)=>wm[b].length-wm[a].length).slice(0,2).forEach(w=>liens.push("Le mot « "+w+" » revient dans « "+title(wm[w][0].r)+" » et « "+title(wm[w][1].r)+" » : cause commune possible."));
+  const solutions=top.filter(x=>x.m==="souci"||x.m==="probleme").slice(0,3).map(x=>{
+    const c=tplFor(x.m,x.r);const o=c.sols.slice(0,2).map(s=>({titre:s[0],avantages:s[1],inconvenients:s[2]}));
+    const own=x.r.s_possibles||x.r.preventives;if(own)o.unshift({titre:"Tes idées déjà notées",avantages:own.slice(0,140),inconvenients:"À comparer aux autres options avant de choisir"});
+    return {element:title(x.r),options:o.slice(0,3)};
+  });
+  const risques=[];
+  all.filter(x=>x.m==="probleme"&&x.r.horizon==="Futur"&&["Élevé","Critique"].includes(x.r.risque)).slice(0,2).forEach(x=>risques.push("« "+title(x.r)+" » : risque "+x.r.risque.toLowerCase()+" à préparer"+(x.r.date_ref?" avant le "+fd(x.r.date_ref):"")+"."));
+  if(late)risques.push(late+" devoir(s) en retard : le retard peut s'accumuler si tu ne replanifies pas.");
+  const nf=all.filter(x=>x.m==="probleme"&&!x.r.date_suivi).length;if(nf)risques.push(nf+" problème(s) sans date de suivi : fixe une date pour ne pas les oublier.");
+  const surv=all.filter(x=>x.r.statut==="À surveiller").length;if(surv)risques.push(surv+" élément(s) à surveiller : vérifie leur évolution cette semaine.");
+  const taches=[];const add=(t,p,j)=>{if(taches.length<5&&!taches.some(x=>x.titre===t))taches.push({titre:t.slice(0,120),priorite:p,jours:j})};
+  top.slice(0,3).forEach(x=>{
+    const pk=MODS[x.m].prioK,pv=pk?x.r[pk]:"";const p=pv==="Critique"?"Urgent":PRIO.includes(pv)?pv:"Moyen";
+    if(x.m==="devoir")add("Replanifier ou terminer « "+title(x.r)+" »",p,0);
+    else if(x.m==="souci"&&(x.r.s_action||x.r.s_choisie))add("Faire : "+(x.r.s_action||x.r.s_choisie).slice(0,80),p,1);
+    else add("Définir la première action pour « "+title(x.r)+" »",p,1);
+  });
+  all.filter(x=>x.m==="probleme"&&!x.r.date_suivi).slice(0,2).forEach(x=>add("Fixer une date de suivi pour « "+title(x.r)+" »","Moyen",2));
+  return {resume,priorites,liens:liens.slice(0,3),solutions,risques:risques.slice(0,3),taches,encouragement:late?"Un petit pas aujourd'hui vaut mieux qu'un grand plan demain.":"Tu avances : continue à noter et à agir, un élément à la fois."};
+}
+function localItem(o,m){
+  const c=tplFor(m,o);
+  return {causes:c.causes,consequences:c.cons,solutions:c.sols.map(s=>({titre:s[0],avantages:s[1],inconvenients:s[2]})),conseil:"Commence par : "+c.sols[0][0]+". Compare ensuite avec les autres options avant de choisir.",plan:c.plan.map((t,i)=>({titre:t,jours:[1,3,7][i]||7})),risques:[c.risk]};
+}
+function vIA(){
+  if(!S.ai&&!SA)return '<div class="aicard"><div class="t">🤖 Suivi IA</div><div class="d">L\'assistant est disponible quand MA VIE est ouverte dans l\'application Claude.</div></div>';
+  const r=S.ia,n=newsCount();
+  let h='<div class="aicard"><div class="t" style="font-size:17px">'+(SA?'🧠 Suivi intelligent':'🤖 Suivi IA')+'</div><div class="d" style="margin-top:4px">Analyse tout ce que tu as enregistré (soucis, problèmes, devoirs, surprises), repère les liens entre eux et te propose des solutions. Tu gardes toujours la décision.'+(SA?' L\'analyse se fait sur cet appareil : tes notes ne sont envoyées nulle part.':'')+'</div>'+(r&&n?'<div class="d" style="margin-top:6px"><b style="color:#fff">'+n+' nouveauté'+(n>1?'s':'')+' depuis la dernière analyse</b></div>':'')+
+   '<button class="btn" data-act="iarun"'+(S.iaBusy?' disabled':'')+'>'+(S.iaBusy?'Analyse en cours…':r?'Relancer l\'analyse':'Analyser toute ma vie')+'</button></div>';
+  if(S.iaErr)h+='<div class="rem">'+esc(S.iaErr)+'</div>';
+  if(!r)return h;
+  h+='<div class="card aires"><div class="t">Résumé</div><p style="margin:6px 0 0">'+sx(r.resume)+'</p>';
+  if(arr(r.priorites).length)h+='<h3>Priorités à regarder</h3>'+arr(r.priorites).map((p,i)=>'<div class="aib"><b>'+(i+1)+'. '+sx(p&&p.element)+'</b><div>'+sx(p&&p.pourquoi)+'</div>'+(p&&p.premiere_action?'<div><b style="display:inline">Première action possible :</b> '+sx(p.premiere_action)+'</div>':'')+'</div>').join('');
+  if(arr(r.liens).length)h+='<h3>Liens entre tes éléments</h3>'+li(r.liens);
+  if(arr(r.solutions).length)h+='<h3>Solutions à comparer</h3>'+arr(r.solutions).map(s=>'<div class="t" style="margin-top:10px">'+sx(s&&s.element)+'</div>'+opts(s&&s.options)).join('');
+  if(arr(r.risques).length)h+='<h3>Risques à anticiper</h3>'+li(r.risques);
+  if(arr(r.taches).length)h+='<h3>Actions proposées</h3>'+arr(r.taches).map((t,i)=>'<div class="row" style="margin:8px 0"><div class="grow"><div class="t">'+sx(t&&t.titre)+'</div><div class="d">'+sx(t&&t.priorite)+' · dans '+sx(t&&t.jours)+' j</div></div>'+(S.iaAdded[i]?'<span class="b">✓ Ajouté</span>':'<button class="mini" data-act="iatask" data-v="'+i+'">+ Mon devoir</button>')+'</div>').join('');
+  if(r.encouragement)h+='<p class="d" style="margin-top:14px;font-style:italic">'+sx(r.encouragement)+'</p>';
+  return h+'<p class="d" style="margin-top:10px">Ce sont des suggestions : c\'est toi qui décides.</p></div>';
+}
+function vFormAI(){
+  if(!S.ai&&!SA)return '';
+  const a=S.formAI;let h='<button type="button" class="btn alt" data-act="aiitem"'+(a&&a.busy?' disabled':'')+'>✨ '+(a&&a.busy?'Analyse en cours…':SA?'Obtenir des suggestions':'Analyser avec l\'IA')+'</button>';
+  if(!a||a.busy)return h;
+  if(a.err)return h+'<div class="rem">'+esc(a.err)+'</div>';
+  h+='<div class="card aires">';
+  if(arr(a.causes).length)h+='<div class="t">Causes possibles</div>'+li(a.causes);
+  if(arr(a.consequences).length)h+='<div class="t">Conséquences possibles</div>'+li(a.consequences);
+  if(arr(a.solutions).length)h+='<div class="t">Solutions à comparer</div>'+opts(a.solutions);
+  if(a.conseil)h+='<div class="t">À envisager en premier</div><p style="margin:4px 0">'+sx(a.conseil)+'</p>';
+  if(arr(a.plan).length)h+='<div class="t" style="margin-top:8px">Plan d\'action suggéré</div>'+arr(a.plan).map((p,i)=>'<div class="row" style="margin:6px 0"><div class="grow d" style="margin:0">'+sx(p&&p.titre)+' <i>(dans '+sx(p&&p.jours)+' j)</i></div>'+((a.added||{})[i]?'<span class="b">✓ Ajouté</span>':'<button type="button" class="mini" data-act="aitask" data-v="'+i+'">+ Mon devoir</button>')+'</div>').join('');
+  if(arr(a.risques).length)h+='<div class="t">Risques à surveiller</div>'+li(a.risques);
+  if(FM[S.form.m])h+='<button type="button" class="btn alt" data-act="aiinsert">Insérer ces idées dans ma fiche</button>';
+  return h+'<p class="d" style="margin-top:8px">Suggestions à adapter : tu décides.</p></div>';
+}
+Object.assign(A,{
+ goia(){S.tab='stats';S.form=null;window.scrollTo(0,0);render()},
+ async iarun(){
+  if(S.iaBusy||(!S.ai&&!SA))return;
+  if(!MK.some(m=>list(m).length)){toast('Ajoute d\'abord quelques éléments');return}
+  S.iaBusy=true;S.iaErr='';render();
+  try{
+   const res=SA?localAnalyze():await ask(SYS+'\n\nDate du jour : '+today()+'\nPrénom : '+(profile().prenom||'')+'\n\nDonnées de l\'utilisateur (JSON) :\n'+JSON.stringify(dataset())+'\n\nFormat de réponse JSON :\n'+GFMT);
+   S.ia=res;S.iaAdded={};put({id:'ia_last',type:'ia',created:nowISO(),at:nowISO(),result:res});
+  }catch(e){S.iaErr=errMsg(e)}
+  S.iaBusy=false;render();
+ },
+ iatask(v){const t=arr(S.ia&&S.ia.taches)[Number(v)];if(!t)return;mkTask(t.titre,t.priorite,t.jours);S.iaAdded[v]=1;render();toast('Ajouté à Mon devoir ✔')},
+ async aiitem(){
+  if((!S.ai&&!SA)||!S.form||(S.formAI&&S.formAI.busy))return;
+  const o=readForm();if(!o)return;
+  if(!o.titre&&!o.description){toast('Écris au moins un titre');return}
+  const m=S.form.m;S.form.d=o;S.formAI={busy:1};render();
+  const ctx=Object.values(S.db).filter(x=>x.type&&MODS[x.type]&&x.id!==o.id).slice(0,20).map(x=>x.type+' : '+(x.titre||''));
+  let res;
+  try{res=SA?localItem(o,m):await ask(SYS+'\n\nDate du jour : '+today()+'\nType : '+MODS[m].one+'\nÉlément analysé (JSON) : '+JSON.stringify(compact(o))+'\nAutres éléments déjà notés (contexte) : '+JSON.stringify(ctx)+'\n\nFormat de réponse JSON :\n'+IFMT)}
+  catch(e){res={err:errMsg(e)}}
+  if(!S.form)return;
+  S.form.d=readForm()||S.form.d;S.formAI=res;render();
+ },
+ aitask(v){const a=S.formAI;if(!a)return;const p=arr(a.plan)[Number(v)];if(!p)return;S.form.d=readForm()||S.form.d;mkTask(p.titre,'Moyen',p.jours);a.added=a.added||{};a.added[v]=1;render();toast('Ajouté à Mon devoir ✔')},
+ aiinsert(){
+  const a=S.formAI,m=S.form&&S.form.m,map=FM[m];if(!a||!map)return;
+  const o=readForm()||S.form.d;
+  const txt={causes:arr(a.causes).map(x=>'• '+x).join('\n'),consequences:arr(a.consequences).map(x=>'• '+x).join('\n'),
+   solutions:arr(a.solutions).map(s=>'• '+(s&&s.titre||'')+(s&&s.avantages?' — '+s.avantages:'')).join('\n'),plan:arr(a.plan).map(p=>'• '+(p&&p.titre||'')).join('\n')};
+  for(const k in map){if(txt[k]){const f=map[k];o[f]=(o[f]?o[f]+'\n':'')+txt[k]}}
+  S.form.d=o;render();toast('Idées insérées : modifie-les librement');
+ }
+});
+Object.assign(A,{
+ async syncnow(){
+  if(!col){toast('Synchronisation indisponible ici : ouvre MA VIE dans l\'application Claude');return}
+  S.pulling=false;toast('Synchronisation…');const ok=await pull();render();toast(ok?'Synchronisé ✔':'Échec : tes données restent gardées sur cet appareil')
+ },
+ async csv(){
+  const rows=list('devoir').filter(r=>!isDone('devoir',r)&&r.date_limite);
+  if(!rows.length){toast('Aucun devoir avec une date limite');return}
+  const us=d=>{const a=d.split('-');return a[1]+'/'+a[2]+'/'+a[0]};
+  const t12=(h,add)=>{let [H,M]=h.split(':').map(Number);H=(H+(add||0))%24;const ap=H>=12?'PM':'AM';return pad(H%12||12)+':'+pad(M)+' '+ap};
+  const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  let csv='Subject,Start Date,Start Time,End Date,End Time,All Day Event,Description\r\n';
+  rows.forEach(r=>{const hh=!!r.heure;csv+=[q(r.titre),us(r.date_limite),hh?t12(r.heure):'',us(r.date_limite),hh?t12(r.heure,1):'',hh?'False':'True',q((r.priorite?'Priorité : '+r.priorite+'. ':'')+(r.description||''))].join(',')+'\r\n'});
+  try{await saveFile('ma-vie-devoirs.csv',csv,'text/csv');toast('Fichier prêt ✔')}
+  catch(e){if(!e||e.code!=='declined')toast(e&&e.code==='host_unavailable'?'Enregistrement impossible ici : ouvre MA VIE dans un navigateur':'Enregistrement impossible')}
+ }
+});
+(async()=>{
+  await initStore();
+  try{if(window.claude&&claude.use)S.ai=await timeout(claude.use('sample'),8000)}catch(e){}
+  try{if(window.claude&&claude.use)S.dl=await timeout(claude.use('downloads'),8000)}catch(e){}
+  if(S.db.ia_last&&S.db.ia_last.result)S.ia=S.db.ia_last.result;
+  S.ready=true;applyTheme();render();
+  try{if(SA&&'serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+  let lastVis=Date.now();
+  document.addEventListener('visibilitychange',async()=>{
+    if(document.visibilityState!=='visible'||!col||Date.now()-lastVis<15000)return;lastVis=Date.now();
+    if(await pull()||true){if(!S.form&&!document.querySelector('.modal')&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||''))render()}
+  });
+})();
+</script>
+</body>
+</html>
